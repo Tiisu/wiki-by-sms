@@ -1,0 +1,21 @@
+# Local Twi Wikipedia for testing Wiki by SMS.
+# Uses SQLite (no separate DB container) - fine for ~5k articles.
+# LocalSettings.php is copied in at start: after editing config/LocalSettings.php run `docker compose restart`.
+services:
+  mediawiki:
+    image: mediawiki:1.47.1
+    restart: unless-stopped
+    ports:
+      - "${WIKI_PORT:-8080}:80"
+    volumes:
+      - ./config:/config
+      - ./dumps:/dumps
+      - data:/var/www/data
+      - images:/var/www/html/images
+    command: >
+      sh -c "chown -R www-data:www-data /var/www/data
+      && if [ -f /config/LocalSettings.php ]; then rm -f /var/www/html/LocalSettings.php; cp /config/LocalSettings.php /var/www/html/LocalSettings.php; fi
+      && exec apache2-foreground"
+volumes:
+  data:
+  images:

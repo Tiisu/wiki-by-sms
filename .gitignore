@@ -1,0 +1,31 @@
+# Dependencies and builds
+node_modules/
+dist/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+local-wiki/config/LocalSettings.php
+local-wiki/config/botpassword.txt
+local-wiki/config/admin-password.txt
+
+# Data
+backend/data/
+*.sqlite
+*.sqlite-*
+local-wiki/dumps/
+
+# Local development only (not part of the published project)
+backend/test/
+backend/vitest.config.ts
+backend/scripts/save-fixture.ts
+DEMO.md
+.claude/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
